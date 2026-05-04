@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Résumé Maths BTS SIO2</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+  :root {
+    --bg: #0f1117;
+    --card: #181c27;
+    --border: #2a2f42;
+    --accent1: #4f8ef7;
+    --accent2: #f76f4f;
+    --accent3: #4fd1a5;
+    --accent4: #f7c14f;
+    --text: #e2e8f0;
+    --muted: #7a8299;
+    --code-bg: #1e2336;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .container { max-width: 860px; margin: 0 auto; }
+
+  header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2.5rem 2rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #181c27 0%, #1a2040 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(79,142,247,0.03) 30px, rgba(79,142,247,0.03) 31px);
+  }
+  header h1 {
+    font-size: 2rem; font-weight: 700;
+    color: var(--accent1); letter-spacing: -0.5px;
+    position: relative;
+  }
+  header p { color: var(--muted); margin-top: 0.5rem; font-size: 0.9rem; position: relative; }
+
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .toc h2 { color: var(--accent3); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; }
+  .toc ol { padding-left: 1.5rem; }
+  .toc li { margin: 0.3rem 0; }
+  .toc a { color: var(--accent1); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  .chapter {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+
+  .chapter-header {
+    padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .ch-num {
+    background: var(--accent1);
+    color: #fff;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem; font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .ch-num.c2 { background: var(--accent2); }
+  .ch-num.c3 { background: var(--accent3); color: #0f1117; }
+  .ch-num.c4 { background: var(--accent4); color: #0f1117; }
+  .ch-num.c5 { background: #a78bfa; }
+  .ch-num.c6 { background: #34d399; color: #0f1117; }
+  .ch-num.c7 { background: #f472b6; color: #0f1117; }
+  .ch-num.c8 { background: #60a5fa; }
+
+  .chapter-header h2 { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+
+  .chapter-body { padding: 1.5rem; }
+
+  h3 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin: 1.5rem 0 0.8rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h3:first-child { margin-top: 0; }
+
+  p { margin-bottom: 0.8rem; color: var(--text); }
+
+  .def {
+    border-left: 3px solid var(--accent1);
+    padding: 0.8rem 1rem;
+    background: rgba(79,142,247,0.07);
+    border-radius: 0 6px 6px 0;
+    margin: 0.8rem 0;
+  }
+  .def.warn { border-color: var(--accent2); background: rgba(247,111,79,0.07); }
+  .def.tip  { border-color: var(--accent3); background: rgba(79,209,165,0.07); }
+  .def.note { border-color: var(--accent4); background: rgba(247,193,79,0.07); }
+
+  .def strong { color: var(--accent1); }
+  .def.warn strong { color: var(--accent2); }
+  .def.tip strong { color: var(--accent3); }
+  .def.note strong { color: var(--accent4); }
+
+  .example {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin: 0.8rem 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #b8c4e0;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .example .label {
+    display: inline-block;
+    background: var(--accent1);
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 3px;
+    margin-bottom: 0.6rem;
+    font-family: 'IBM Plex Sans', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .example .label.sp { background: var(--accent2); }
+  .example .label.warn { background: var(--accent4); color: #0f1117; }
+
+  ul, ol { padding-left: 1.5rem; margin-bottom: 0.8rem; }
+  li { margin: 0.25rem 0; }
+
+  .formula {
+    text-align: center;
+    padding: 0.8rem;
+    background: var(--code-bg);
+    border-radius: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.95rem;
+    color: var(--accent3);
+    margin: 0.8rem 0;
+  }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0.8rem 0; }
+  @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+
+  .tag {
+    display: inline-block;
+    background: rgba(79,142,247,0.15);
+    color: var(--accent1);
+    font-size: 0.75rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 20px;
+    margin: 0 0.2rem 0.2rem 0;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .tag.r { background: rgba(247,111,79,0.15); color: var(--accent2); }
+  .tag.g { background: rgba(79,209,165,0.15); color: var(--accent3); }
+
+  table {
+    width: 100%; border-collapse: collapse; margin: 0.8rem 0;
+    font-size: 0.85rem;
+  }
+  th { background: var(--code-bg); color: var(--accent1); padding: 0.5rem 0.8rem; text-align: left; border: 1px solid var(--border); }
+  td { padding: 0.5rem 0.8rem; border: 1px solid var(--border); }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  .sep { height: 1px; background: var(--border); margin: 1.2rem 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>📐 Résumé Maths — BTS SIO 2</h1>
+  <p>Cours 2023/2024 · Lycée Edmé Bouchardon · Révisions CCF</p>
+</header>
+
+<div class="toc">
+  <h2>Sommaire</h2>
+  <ol>
+    <li><a href="#ch1">CH01 — Calcul booléen & Karnaugh</a></li>
+    <li><a href="#ch2">CH02 — Graphes</a></li>
+    <li><a href="#ch3">CH03 — Ordonnancement (MPM)</a></li>
+    <li><a href="#ch4">CH04 — Arithmétique</a></li>
+    <li><a href="#ch5">CH05 — Codage des décimaux</a></li>
+    <li><a href="#ch6">CH06 — Produit cartésien & Applications</a></li>
+    <li><a href="#ch7">CH07 — Logique, ensembles & quantificateurs</a></li>
+    <li><a href="#ch8">CH08 — Relations binaires</a></li>
+  </ol>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ CH01 ══ -->
+<div class="chapter" id="ch1">
+  <div class="chapter-header">
+    <span class="ch-num">CH 01</span>
+    <h2>Calcul booléen &amp; Tableaux de Karnaugh</h2>
+  </div>
+  <div class="chapter-body">
+
+    <h3>Les 3 opérateurs fondamentaux</h3>
+    <table>
+      <tr><th>Notation booléenne</th><th>Logique</th><th>Priorité</th></tr>
+      <tr><td><strong>a + b</strong> (addition)</td><td>OU (∨)</td><td>3 (la plus basse)</td></tr>
+      <tr><td><strong>a × b</strong> ou <strong>ab</strong> (multiplication)</td><td>ET (∧)</td><td>2</td></tr>
+      <tr><td><strong>ā</strong> (complément)</td><td>NON (¬)</td><td>1 (la plus haute)</td></tr>
+    </table>
+    <div class="def note"><strong>⚠ Règle de priorité :</strong> la complémentation passe avant la multiplication, qui passe avant l'addition. Comme en maths : le NOT avant le ET avant le OU.</div>
+
+    <h3>Propriétés clés</h3>
+    <ul>
+      <li><strong>Idempotence :</strong> a + a = a &nbsp;|&nbsp; a × a = a</li>
+      <li><strong>Compléments :</strong> a + ā = 1 &nbsp;|&nbsp; a × ā = 0</li>
+      <li><strong>Absorption :</strong> a + ab = a &nbsp;|&nbsp; a(a + b) = a</li>
+      <li><strong>Double négation :</strong> <span style="text-decoration:overline">ā</span> = a</li>
+      <li><strong>De Morgan 1 :</strong> <span style="text-decoration:overline">ab</span> = ā + b̄</li>
+      <li><strong>De Morgan 2 :</strong> <span style="text-decoration:overline">a + b</span> = ā × b̄</li>
+    </ul>
+
+    <div class="def tip"><strong>💡 Astuce De Morgan :</strong> "Couper la barre et changer l'opérateur". Si la barre est sur <em>ab</em>, elle donne ā + b̄. Si elle est sur <em>a + b</em>, elle donne āb̄.</div>
+
+    <div class="example"><span class="label">Exemple général</span>
+Calculer : <strong>a + b̄c</strong> pour a=0, b=1, c=0
+→ b̄ = 0̄ = 1  (d'abord le complément)
+→ b̄c = 1 × 0 = 0  (puis le produit)
+→ a + b̄c = 0 + 0 = 0</div>
+
+    <div class="example"><span class="label sp">Cas spécial — De Morgan</span>
+Simplifier : <strong>A = āb + āb̄c + ab̄c</strong>
+→ āb + āb̄c = ā(b + b̄c) = ā(b + c)  [car b + b̄c = b + c]
+→ A = ā(b + c) + ab̄c
+
+⚠ Quand vous voyez x + x̄y, remplacez par x + y (propriété d'absorption étendue)</div>
+
+    <h3>Tableaux de Karnaugh (2 et 3 variables)</h3>
+    <div class="def"><strong>Principe :</strong> Colorier les cases où l'expression vaut 1, puis regrouper les cases coloriées en blocs de 1, 2 ou 4 cases pour simplifier.</div>
+    <ul>
+      <li><strong>4 cases</strong> groupées → 1 variable dans le résultat</li>
+      <li><strong>2 cases</strong> groupées → 2 variables dans le résultat</li>
+      <li><strong>1 case isolée</strong> → 3 variables dans le résultat</li>
+    </ul>
+
+    <div class="example"><span class="label sp">Cas spécial — Le tableau est "cylindrique"</span>
+Pour 3 variables (a, b, c), le tableau se lit comme un cylindre :
+les deux colonnes extrêmes (bc et b̄c̄) sont considérées comme
+ADJACENTES ! On peut donc grouper des cases des deux bords.
+
+Ex : si les cases abc̄ et ābc̄ sont coloriées ET les cases ab̄c̄ et āb̄c̄
+→ c'est un bloc de 4 = facteur c̄ seulement.</div>
+
+    <div class="def warn"><strong>⚠ Erreur fréquente :</strong> Pour trouver le complément Ē (les cas où E = 0), il suffit de regarder les cases <em>non coloriées</em> dans le tableau de Karnaugh et de les regrouper à leur tour.</div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ CH02 ══ -->
+<div class="chapter" id="ch2">
+  <div class="chapter-header">
+    <span class="ch-num c2">CH 02</span>
+    <h2>Graphes</h2>
+  </div>
+  <div class="chapter-body">
+
+    <h3>Vocabulaire essentiel</h3>
+    <ul>
+      <li><strong>Sommet</strong> : nœud du graphe</li>
+      <li><strong>Arc</strong> : liaison orientée entre deux sommets</li>
+      <li><strong>Boucle</strong> : arc dont les deux extrémités sont le même sommet</li>
+      <li><strong>Chemin</strong> : suite d'arcs enchaînés (fin d'un = début du suivant)</li>
+      <li><strong>Circuit</strong> : chemin dont le début et la fin sont le même sommet</li>
+      <li><strong>Chemin hamiltonien</strong> : chemin passant UNE SEULE FOIS par chaque sommet</li>
+    </ul>
+
+    <h3>Matrice d'adjacence M</h3>
+    <div class="def"><strong>Règle de lecture :</strong> M[i][j] = 1 s'il existe un arc du sommet i vers le sommet j.
+    Les <em>lignes</em> donnent les successeurs, les <em>colonnes</em> donnent les prédécesseurs, la <em>diagonale</em> donne les boucles.</div>
+
+    <div class="example"><span class="label">Exemple — Graphe à 3 sommets A, B, C</span>
+Arcs : A→B, A→C, B→A, C→C (boucle)
+
+    A  B  C
+A [ 0  1  1 ]
+B [ 1  0  0 ]
+C [ 0  0  1 ]   ← boucle sur C visible en diagonale</div>
+
+    <h3>Chemins de longueur p → Puissance M^p</h3>
+    <div class="formula">Le coefficient (i,j) de M^p = nombre de chemins de longueur p allant de A_i à A_j</div>
+
+    <div class="example"><span class="label sp">Cas spécial — Puissance booléenne M[p]</span>
+La puissance BOOLÉENNE M[p] utilise les règles 0+0=0, 0+1=1, 1+1=1
+(on ne compte plus les chemins, on dit juste "existe/existe pas").
+
+M[p][i][j] = 1 ssi il existe AU MOINS UN chemin de longueur p de i à j.
+M[p][i][j] = 0 ssi il n'en existe aucun.
+
+⚠ Ne pas confondre M^p (comptage) et M[p] (existence).</div>
+
+    <h3>Fermeture transitive M̂</h3>
+    <div class="def"><strong>Définition :</strong> le graphe obtenu en ajoutant tous les arcs (A→B) dès qu'il existe un chemin (de n'importe quelle longueur) de A à B.</div>
+    <div class="formula">M̂ = M[1] ⊕ M[2] ⊕ M[3] ⊕ ... ⊕ M[n] (avec n = nombre de sommets)</div>
+    <div class="def tip"><strong>Interprétation :</strong> M̂[i][j] = 1 signifie qu'on peut aller de i à j (en un nombre quelconque de déplacements). M̂[i][j] = 0 signifie qu'il n'existe aucun chemin de i à j.</div>
+
+    <h3>Circuits — Comment les détecter</h3>
+    <ul>
+      <li>Si chaque colonne de M contient au moins un "1" → il y a un circuit</li>
+      <li>Si chaque ligne de M contient au moins un "1" → il y a un circuit</li>
+      <li>Le graphe est <strong>sans circuit</strong> si et seulement si la diagonale de M̂ ne contient que des 0</li>
+    </ul>
+
+    <div class="example"><span class="label sp">Cas spécial — Diagonale de M^p</span>
+La diagonale de M^p donne le nombre de CIRCUITS de longueur p.
+Additionner tous les éléments de la diagonale = nombre total de circuits de longueur p.
+
+Si M^4 a pour diagonale (2, 0, 1, 3) → il y a 2+0+1+3 = 6 circuits de longueur 4.</div>
+
+    <h3>Niveaux d'un graphe (sans circuit)</h3>
+    <div class="def"><strong>Méthode :</strong> N0 = sommets sans prédécesseur. On "barre" N0, puis N1 = nouveaux sommets sans prédécesseur, etc.</div>
+    <p>Un graphe ordonné par niveaux ne peut <strong>exister que s'il est sans circuit</strong> (si chaque sommet a un prédécesseur → impossible de trouver N0 → pas de niveaux).</p>
+
+    <h3>Graphes valués et plus court chemin</h3>
+    <div class="def"><strong>La valeur d'un chemin</strong> = somme des valeurs de ses arcs. L'algorithme de Dijkstra ou le marquage de Ford permettent de trouver le plus court chemin.</div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ CH03 ══ -->
+<div class="chapter" id="ch3">
+  <div class="chapter-header">
+    <span class="ch-num c3">CH 03</span>
+    <h2>Ordonnancement — Méthode MPM</h2>
+  </div>
+  <div class="chapter-body">
+
+    <h3>Principe général</h3>
+    <p>On représente un projet comme un graphe valué orienté. Chaque tâche est un sommet, les arcs traduisent les antériorités, et la valeur d'un arc = durée de la tâche à son origine.</p>
+    <div class="def"><strong>Rappel de construction :</strong> 1) Ordonner les tâches par niveaux. 2) Tracer le graphe MPM avec les sommets Début et Fin. 3) Calculer les dates au plus tôt (→ de gauche à droite), puis les dates au plus tard (← de droite à gauche).</div>
+
+    <h3>Dates au plus tôt — t(i)</h3>
+    <div class="formula">t(j) = MAX sur tous les prédécesseurs i de [ t(i) + d(i) ]</div>
+    <div class="def tip"><strong>Sens de lecture :</strong> On va de gauche à droite. Pour chaque tâche, on regarde toutes les tâches qui doivent la précéder et on prend le maximum.</div>
+
+    <div class="example"><span class="label">Exemple</span>
+Tâche F a pour prédécesseurs C (durée 4, t=3) et D (durée 5, t=3)
+t(F) = max(t(C)+d(C) ; t(D)+d(D)) = max(3+4 ; 3+5) = max(7 ; 8) = 8</div>
+
+    <h3>Dates au plus tard — T(i)</h3>
+    <div class="formula">T(j) = MIN sur tous les successeurs k de [ T(k) − d(j) ]</div>
+    <div class="def tip"><strong>Sens de lecture :</strong> On va de droite à gauche. On part de T(Fin) = t(Fin), et on remonte.</div>
+
+    <div class="example"><span class="label">Exemple</span>
+Tâche C a pour successeurs E et F
+T(C) = min(T(E) − d(C) ; T(F) − d(C)) = min(9−4 ; 8−4) = min(5 ; 4) = 4</div>
+
+    <h3>Marges</h3>
+    <div class="grid2">
+      <div class="def"><strong>Marge totale (MT) :</strong><br>
+      MT(i) = T(i) − t(i)<br>
+      Retard max sans retarder la fin du projet.</div>
+      <div class="def tip"><strong>Marge libre (ML) :</strong><br>
+      ML(i) = min(t des successeurs) − d(i) − t(i)<br>
+      Retard max sans retarder les successeurs.</div>
+    </div>
+
+    <h3>Tâche critique &amp; Chemin critique</h3>
+    <div class="def warn"><strong>Tâche critique :</strong> t(i) = T(i) → MT = 0 → aucun retard possible !<br>
+    <strong>Chemin critique :</strong> chemin de Début à Fin ne passant que par des tâches critiques. Sa longueur = durée minimale du projet.</div>
+
+    <div class="example"><span class="label sp">Cas spécial — Plusieurs chemins critiques</span>
+Il peut exister PLUSIEURS chemins critiques dans un même graphe.
+Dans ce cas, toutes les tâches sur tous ces chemins sont critiques.
+Un retard sur n'importe laquelle d'entre elles allonge le projet.
+
+Ex : si A–D–F–G ET A–C–E–G sont tous deux critiques (même durée),
+les deux chemins sont à surveiller.</div>
+
+    <div class="example"><span class="label sp">Cas spécial — Marge libre ≠ Marge totale</span>
+Une tâche peut avoir MT > 0 mais ML = 0.
+Cela signifie qu'on peut retarder le projet global, mais pas
+les tâches qui suivent immédiatement.
+
+Ex : MT(B)=1 et ML(B)=0 → B peut théoriquement avoir 1j de retard
+sur le projet global, mais si elle retarde, la tâche suivante commence plus tard.</div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ CH04 ══ -->
+<div class="chapter" id="ch4">
+  <div class="chapter-header">
+    <span class="ch-num c4">CH 04</span>
+    <h2>Arithmétique</h2>
+  </div>
+  <div class="chapter-body">
+
+    <h3>Divisibilité et nombres premiers</h3>
+    <p>a divise b (noté a | b) s'il existe un entier k tel que b = k × a.</p>
+    <div class="def"><strong>Test de primalité :</strong> Pour tester si n est premier, on vérifie qu'il n'est divisible par aucun nombre premier ≤ √n. Si aucun ne le divise → n est premier.</div>
+
+    <div class="example"><span class="label">Exemple</span>
+Est-ce que 503 est premier ?
+√503 ≈ 22,4 → tester 2, 3, 5, 7, 11, 13, 17, 19
+503 n'est divisible par aucun → 503 est premier ✓</div>
+
+    <div class="example"><span class="label sp">Cas spécial — Compter les diviseurs</span>
+Si N = 2³ × 5² × 13¹, le nombre de diviseurs =
+(3+1) × (2+1) × (1+1) = 4 × 3 × 2 = 24 diviseurs.
+
+Règle : (exposant+1) pour chaque facteur premier, puis on multiplie tout.</div>
+
+    <h3>Division euclidienne</h3>
+    <div class="formula">a = b × q + r   avec 0 ≤ r &lt; |b|</div>
+    <p>q = quotient, r = reste. Sur calculatrice : <code>partie entière(a÷b)</code> pour q et <code>MOD(a,b)</code> pour r.</p>
+
+    <h3>Congruences</h3>
+    <div class="def"><strong>a ≡ b [n]</strong> signifie que (a − b) est un multiple de n, autrement dit a et b ont le même reste dans la division par n.</div>
+    <div class="def tip"><strong>Propriétés opératoires :</strong> Si a ≡ a'[n] et b ≡ b'[n] alors :
+    a+b ≡ a'+b' [n] &nbsp;|&nbsp; a−b ≡ a'−b' [n] &nbsp;|&nbsp; a×b ≡ a'×b' [n] &nbsp;|&nbsp; a^k ≡ (a')^k [n]</div>
+
+    <div class="example"><span class="label">Exemple général</span>
+Calculer 120^50 mod 7
+→ 120 = 17×7 + 1, donc 120 ≡ 1 [7]
+→ 120^50 ≡ 1^50 [7] ≡ 1 [7]</div>
+
+    <div class="example"><span class="label sp">Cas spécial — Grandes puissances</span>
+Pour calculer 3^100 mod 5 :
+→ 3^1 ≡ 3 [5]
+→ 3^2 ≡ 4 [5]
+→ 3^3 ≡ 2 [5]
+→ 3^4 ≡ 1 [5]  ← cycle de longueur 4 !
+→ 100 = 4 × 25, donc 3^100 = (3^4)^25 ≡ 1^25 ≡ 1 [5]
+
+Astuce : chercher le cycle dans les puissances successives.</div>
+
+    <h3>PGCD — Algorithme d'Euclide</h3>
+    <div class="def"><strong>Méthode :</strong> On divise le grand par le petit, on remplace par (petit, reste), et on recommence jusqu'à reste = 0. Le dernier reste non nul est le PGCD.</div>
+
+    <div class="example"><span class="label">Exemple — PGCD(728, 96)</span>
+728 = 96 × 7 + 56  → PGCD(728,96) = PGCD(96,56)
+96  = 56 × 1 + 40  → PGCD(96,56)  = PGCD(56,40)
+56  = 40 × 1 + 16  → PGCD(56,40)  = PGCD(40,16)
+40  = 16 × 2 + 8   → PGCD(40,16)  = PGCD(16,8)
+16  = 8  × 2 + 0   → PGCD = 8 ✓</div>
+
+    <div class="def warn"><strong>a et b premiers entre eux</strong> ⟺ PGCD(a,b) = 1. Utile pour les codages : un codage par saut d'amplitude a sur n valeurs parcourt toutes les valeurs si et seulement si PGCD(a,n) = 1.</div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ CH05 ══ -->
+<div class="chapter" id="ch5">
+  <div class="chapter-header">
+    <span class="ch-num c5">CH 05</span>
+    <h2>Codage des décimaux</h2>
+  </div>
+  <div class="chapter-body">
+
+    <h3>Coder la partie décimale en binaire</h3>
+    <div class="def"><strong>Méthode :</strong> Multiplier par 2 en boucle. À chaque étape, noter le chiffre des unités (0 ou 1) et continuer avec la partie décimale restante.</div>
+
+    <div class="example"><span class="label">Exemple — Coder 0,351565 sur 8 bits</span>
+0,351565 × 2 = 0,70313 → bit = 0
+0,70313  × 2 = 1,40625 → bit = 1
+0,40625  × 2 = 0,8125  → bit = 0
+0,8125   × 2 = 1,625   → bit = 1
+0,625    × 2 = 1,25    → bit = 1
+0,25     × 2 = 0,5     → bit = 0
+0,5      × 2 = 1,0     → bit = 1
+0,0      → compléter avec 0
+
+Résultat : (0,01011010)₂</div>
+
+    <div class="example"><span class="label sp">Cas spécial — Période infinie</span>
+(0,1)₁₀ en binaire :
+0,1 × 2 = 0,2 → 0
+0,2 × 2 = 0,4 → 0
+0,4 × 2 = 0,8 → 0
+0,8 × 2 = 1,6 → 1
+0,6 × 2 = 1,2 → 1
+0,2 × 2 = 0,4 → 0 ← retour au 0,2 → cycle infini !
+
+Sur 8 bits : (0,00011001)₂ ≈ 0,09765625 ≠ 0,1 exactement.
+⚠ C'est pour ça que les flottants ont des erreurs d'arrondi en informatique !</div>
+
+    <h3>Norme IEEE 754 (virgule flottante 32 bits)</h3>
+    <div class="def"><strong>Structure :</strong> 1 bit de signe | 8 bits d'exposant (exposant réel + 127) | 23 bits de mantisse (sans le 1 implicite avant la virgule)</div>
+
+    <div class="example"><span class="label">Exemple — Coder 14,3515625</span>
+1) Partie entière : 14 = (1110)₂
+2) Partie décimale : 0,3515625 ≈ (01011010)₂
+3) Assemblage : 1110,01011010₂ = 1,11001011010 × 2³
+4) Exposant = 3 + 127 = 130 = (10000010)₂
+5) Mantisse = 11001011010 (les 23 bits après la virgule)
+
+Bit de signe = 0 (positif)
+Codage final : 0 | 10000010 | 11001011010000000000000</div>
+
+    <div class="example"><span class="label sp">Cas spécial — Nombre négatif</span>
+Pour un nombre négatif, le bit de signe = 1, tout le reste est identique.
+−14,3515625 → bit de signe = 1
+Codage : 1 | 10000010 | 11001011010000000000000</div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ CH06 ══ -->
+<div class="chapter" id="ch6">
+  <div class="chapter-header">
+    <span class="ch-num c6">CH 06</span>
+    <h2>Produit cartésien &amp; Applications</h2>
+  </div>
+  <div class="chapter-body">
+
+    <h3>Produit cartésien</h3>
+    <div class="def"><strong>E × F</strong> = ensemble de tous les couples (x ; y) avec x ∈ E et y ∈ F.<br>
+    Card(E × F) = Card(E) × Card(F)</div>
+    <div class="def warn"><strong>⚠ Non commutatif :</strong> E × F ≠ F × E en général (les éléments sont des couples ordonnés).</div>
+
+    <h3>Application — Définition</h3>
+    <div class="def">Une application f : E → F associe à <em>tout</em> élément de E un <em>unique</em> élément de F. Chaque élément de E a exactement une flèche qui part de lui.</div>
+
+    <h3>Injection, Surjection, Bijection</h3>
+    <table>
+      <tr><th>Type</th><th>Définition</th><th>Sur diagramme sagittal</th><th>Cardinal</th></tr>
+      <tr><td><strong>Injective</strong></td><td>Tout élément de F a au plus 1 antécédent</td><td>Chaque flèche arrive seule dans F</td><td>Card(E) ≤ Card(F)</td></tr>
+      <tr><td><strong>Surjective</strong></td><td>Tout élément de F a au moins 1 antécédent</td><td>Toute case de F reçoit au moins 1 flèche</td><td>Card(E) ≥ Card(F)</td></tr>
+      <tr><td><strong>Bijective</strong></td><td>Injection + Surjection</td><td>Exactement 1 flèche par case de F</td><td>Card(E) = Card(F)</td></tr>
+    </table>
+
+    <div class="example"><span class="label sp">Cas spécial — Une fonction non injective ne peut pas être inversée</span>
+Si f(1)=A et f(2)=A, alors on ne peut pas décoder A (qui était 1 ou 2 ?).
+En cryptographie, le codage doit TOUJOURS être injectif (et même bijectif sur E).
+
+Exemple du cours : avec la clé (13;6), P et R sont tous deux codés en T
+→ codage non injectif → inacceptable pour du chiffrement !</div>
+
+    <h3>Image directe et image réciproque</h3>
+    <div class="grid2">
+      <div class="def"><strong>f(A)</strong> = image directe de A<br>
+      = ensemble des images de tous les éléments de A<br>
+      = "où vont les flèches de A dans F ?"</div>
+      <div class="def tip"><strong>f⁻¹(B)</strong> = image réciproque de B<br>
+      = ensemble des éléments de E dont l'image est dans B<br>
+      = "d'où viennent les flèches qui arrivent dans B ?"</div>
+    </div>
+
+    <h3>Composition d'applications</h3>
+    <div class="def"><strong>g ∘ f</strong> (lire "g rond f") : on applique f d'abord, puis g.<br>
+    (g ∘ f)(x) = g(f(x)). Attention à l'ordre !</div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ CH07 ══ -->
+<div class="chapter" id="ch7">
+  <div class="chapter-header">
+    <span class="ch-num c7">CH 07</span>
+    <h2>Logique, Ensembles &amp; Quantificateurs</h2>
+  </div>
+  <div class="chapter-body">
+
+    <h3>Quantificateurs</h3>
+    <div class="grid2">
+      <div class="def"><strong>∀x ∈ E, P(x)</strong><br>
+      "Pour tout x dans E, P(x) est vrai"<br>
+      Pour prouver FAUX : trouver un contre-exemple.</div>
+      <div class="def tip"><strong>∃x ∈ E, P(x)</strong><br>
+      "Il existe au moins un x dans E tel que P(x) est vrai"<br>
+      Pour prouver VRAI : trouver un exemple.</div>
+    </div>
+
+    <h3>Négation des quantificateurs</h3>
+    <div class="def warn"><strong>Règle :</strong> on échange ∀ ↔ ∃ (sans changer l'ordre si plusieurs), puis on nie le prédicat final.</div>
+
+    <div class="example"><span class="label">Exemples de négations</span>
+¬(∀x ∈ ℝ, x² &lt; 0) = ∃x ∈ ℝ, x² ≥ 0   ← VRAIE (x=1 par exemple)
+¬(∃n ∈ ℕ, 3n = 2) = ∀n ∈ ℕ, 3n ≠ 2     ← VRAIE (2/3 ∉ ℕ)</div>
+
+    <div class="example"><span class="label sp">Cas spécial — L'ordre des quantificateurs importe !</span>
+S : ∀x ∈ ℝ, ∃y ∈ ℝ, x &lt; y   → VRAIE (prendre y = x+1)
+T : ∃y ∈ ℝ, ∀x ∈ ℝ, x &lt; y   → FAUSSE (aucun réel n'est plus grand que tous les autres)
+
+S et T sont différents ! On ne peut PAS permuter ∀ et ∃ librement.</div>
+
+    <h3>Opérations sur les ensembles</h3>
+    <table>
+      <tr><th>Opération</th><th>Notation</th><th>Définition</th><th>Lien booléen</th></tr>
+      <tr><td>Réunion</td><td>A ∪ B</td><td>éléments dans A ou B (ou les deux)</td><td>∨ / +</td></tr>
+      <tr><td>Intersection</td><td>A ∩ B</td><td>éléments dans A et B à la fois</td><td>∧ / ×</td></tr>
+      <tr><td>Complémentaire</td><td>Ā</td><td>éléments de E pas dans A</td><td>NOT / barre</td></tr>
+    </table>
+
+    <div class="def tip"><strong>Ensemble des parties P(E) :</strong> Si Card(E) = n, alors Card(P(E)) = 2ⁿ.<br>
+    Ex : E = {1,2,3} → P(E) a 2³ = 8 éléments (∅, {1}, {2}, {3}, {1,2}, {1,3}, {2,3}, {1,2,3}).</div>
+
+    <div class="example"><span class="label sp">Cas spécial — Disjoints ≠ Distincts</span>
+A et B DISJOINTS : A ∩ B = ∅ (aucun élément commun)
+A et B DISTINCTS : A ≠ B (pas le même ensemble)
+
+Des ensembles peuvent être distincts sans être disjoints !
+Ex : A = {1,2,3} et B = {2,3,4} sont distincts mais pas disjoints.</div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ CH08 ══ -->
+<div class="chapter" id="ch8">
+  <div class="chapter-header">
+    <span class="ch-num c8">CH 08</span>
+    <h2>Relations binaires</h2>
+  </div>
+  <div class="chapter-body">
+
+    <h3>Propriétés d'une relation</h3>
+    <table>
+      <tr><th>Propriété</th><th>Définition formelle</th><th>En langage courant</th></tr>
+      <tr><td><strong>Réflexive (R)</strong></td><td>∀x ∈ E, xRx</td><td>Tout élément est en relation avec lui-même (boucles partout)</td></tr>
+      <tr><td><strong>Symétrique (S)</strong></td><td>xRy ⟹ yRx</td><td>Si x→y alors y→x (double flèches)</td></tr>
+      <tr><td><strong>Antisymétrique (AS)</strong></td><td>xRy et yRx ⟹ x=y</td><td>Pas de double flèche entre deux éléments distincts</td></tr>
+      <tr><td><strong>Transitive (T)</strong></td><td>xRy et yRz ⟹ xRz</td><td>Si x→y→z existe, alors x→z aussi</td></tr>
+    </table>
+
+    <h3>Relations particulières</h3>
+    <div class="grid2">
+      <div class="def"><strong>Relation d'équivalence :</strong> R, S, T<br>
+      Exemples : "≡ modulo n", "même taille d'entreprise", "même niveau scolaire"</div>
+      <div class="def tip"><strong>Relation d'ordre :</strong> R, AS, T<br>
+      Exemples : ≤ sur ℝ, ⊂ sur les ensembles, ordre alphabétique</div>
+    </div>
+
+    <div class="def"><strong>Ordre total</strong> : ∀x,y, xRy ou yRx (tout est comparable).
+    <strong>Ordre partiel</strong> : certains éléments ne sont pas comparables.</div>
+
+    <div class="example"><span class="label">Exemple — ≤ sur ℝ est un ordre total</span>
+Pour n'importe quels réels x et y : soit x ≤ y, soit y ≤ x (voire les deux si x=y).
+Tous les réels sont comparables entre eux.</div>
+
+    <div class="example"><span class="label sp">Cas spécial — ⊂ sur P(E) est un ordre PARTIEL</span>
+Soit E = {1,2,3}. Posons A = {1,2} et B = {1,3}.
+On n'a ni A ⊂ B ni B ⊂ A → A et B ne sont pas comparables !
+L'inclusion est donc un ordre partiel (pas total).</div>
+
+    <div class="example"><span class="label sp">Cas spécial — Vérifier la transitivité</span>
+Pour montrer qu'une relation N'EST PAS transitive,
+il suffit de trouver x, y, z tels que xRy et yRz mais PAS xRz.
+
+Ex : dans un graphe, si a→b et b→c existent mais a→c n'existe pas
+→ la relation "être successeur direct" n'est pas transitive.</div>
+
+    <div class="def warn"><strong>Pour obtenir la fermeture transitive d'une relation :</strong> ajouter tous les arcs "raccourcis" manquants (si x→y→z, ajouter x→z), puis répéter jusqu'à ce qu'aucun nouvel arc ne soit possible. C'est exactement ce que calcule M̂ !</div>
+
+  </div>
+</div>
+
+</div>
+</body>
+</html>
